@@ -1,0 +1,11 @@
+services:
+  steam-profile:
+    image: ghcr.io/whiteteal55/steam-profile:latest
+    container_name: steam-profile
+    environment:
+      HOST: '0.0.0.0'
+      PORT: '${PORT:-20039}'
+      ALLOWED_HOSTS: ''
+    ports:
+      - '${PORT:-20039}:${PORT:-20039}'
+    restart: unless-stopped

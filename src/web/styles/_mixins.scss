@@ -1,0 +1,48 @@
+@mixin flex-center($inline: false) {
+  @if $inline {
+    display: inline-flex;
+  } @else {
+    display: flex;
+  }
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin circle-dot($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@mixin media-fill($fit: cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: $fit;
+  display: block;
+}
+
+@mixin surface-panel {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-panel);
+}
+
+@mixin section-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+@mixin control-surface {
+  border: 1px solid var(--border-control);
+  background: var(--surface-control);
+  color: var(--text-muted);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--surface-control-hover);
+    border-color: var(--border-strong);
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "command": "pnpm dev",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "开发:启动开发服务 dev"
+    },
+    {
+      "type": "shell",
+      "command": "pnpm run build",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "生产:构建部署产物 build"
+    },
+    {
+      "type": "shell",
+      "command": "pnpm start",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "生产:启动服务 start"
+    },
+    {
+      "type": "shell",
+      "command": "pnpm run type",
+      "group": "build",
+      "problemMatcher": ["$tsc"],
+      "label": "检查:类型检查 type"
+    },
+    {
+      "type": "shell",
+      "command": "pnpm run lint-check --cache --cache-location node_modules/.cache/eslint/",
+      "group": "build",
+      "problemMatcher": ["$eslint-stylish"],
+      "label": "检查:代码检查 lint"
+    },
+    {
+      "type": "shell",
+      "command": "pnpm run lint-check --fix --cache --cache-location node_modules/.cache/eslint/",
+      "group": "build",
+      "problemMatcher": ["$eslint-stylish"],
+      "label": "检查:代码修复 lint-fix"
+    },
+    {
+      "type": "shell",
+      "command": "pnpm run format",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "格式:Prettier 格式化 format"
+    },
+    {
+      "type": "process",
+      "command": "node",
+      "args": [
+        "-e",
+        "require('fs').rmSync('node_modules/.cache/eslint',{recursive:true,force:true})"
+      ],
+      "label": "缓存:清除 eslint cache:clean-eslint",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+@use 'mixins' as *;
+
+:root {
+  --bg: #000000;
+  --bg-elevated: rgba(16, 25, 43, 0.72);
+  --bg-card: rgba(13, 21, 36, 0.84);
+  --bg-card-glass: rgba(11, 18, 32, 0.66);
+  --bg-hover: rgba(102, 192, 244, 0.08);
+  --bg-input: rgba(8, 14, 26, 0.82);
+  --surface-panel: rgba(0, 0, 0, 0.28);
+  --surface-control: rgba(255, 255, 255, 0.04);
+  --surface-control-hover: rgba(255, 255, 255, 0.1);
+  --border: rgba(152, 184, 219, 0.14);
+  --border-strong: rgba(152, 184, 219, 0.26);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-control: rgba(255, 255, 255, 0.1);
+  --divider: rgba(255, 255, 255, 0.08);
+  --divider-soft: rgba(255, 255, 255, 0.06);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+  --text: #eef3fa;
+  --text-muted: #9eb0c9;
+  --text-dim: #7386a3;
+  --accent: #66c0f4;
+  --accent-soft: rgba(102, 192, 244, 0.14);
+  --accent-border: rgba(102, 192, 244, 0.4);
+  --good: #4ade80;
+  --good-soft: rgba(74, 222, 128, 0.13);
+  --warn: #facc15;
+  --warn-soft: rgba(250, 204, 21, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --steam-online: #57cbde;
+  --steam-ingame: #90ba3c;
+  --steam-offline: #8f98a0;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-sans: 'Roboto Variable', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  background: var(--bg)
+    url('https://community.fastly.steamstatic.com/public/images/profile/2020/bg_dots.png') center
+    top / cover no-repeat fixed;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(102, 192, 244, 0.65);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-size: 12px;
+}
+
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.indicator-dot {
+  @include circle-dot(7px);
+  background: var(--dot-color, var(--text-dim));
+
+  &.active {
+    background: var(--good);
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
+  }
+}
