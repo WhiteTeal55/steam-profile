@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
 
 .topbar-actions {
   display: flex;
-  gap: 8px;
+  gap: 14px;
   flex-shrink: 0;
 }
 
