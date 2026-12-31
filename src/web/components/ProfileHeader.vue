@@ -30,20 +30,22 @@
             <span class="status-dot" />
             <span class="profile-status-text">
               <span class="profile-status-heading">{{ personaStatus.heading }}</span>
-              <ExternalLink
-                v-if="personaStatus.detailHref"
-                :href="personaStatus.detailHref"
-                class="profile-status-link"
-                :class="personaStatus.detailTone"
-              >
-                {{ personaStatus.detail }}
-              </ExternalLink>
               <span
-                v-else-if="personaStatus.detail"
+                v-if="personaStatus.detail"
                 class="profile-status-detail"
-                :class="personaStatus.detailTone"
-                >（{{ personaStatus.detail }}）</span
+                :class="personaStatus.detail.tone"
+                >（{{ personaStatus.detail.label }}）</span
               >
+              <ExternalLink
+                v-if="personaStatus.game?.href"
+                :href="personaStatus.game.href"
+                class="profile-status-link game"
+              >
+                {{ personaStatus.game.name }}
+              </ExternalLink>
+              <span v-else-if="personaStatus.game" class="profile-status-link game">
+                {{ personaStatus.game.name }}
+              </span>
             </span>
           </div>
 
@@ -140,7 +142,12 @@ const emit = defineEmits<{
   'update:autoRefresh': [enabled: boolean]
 }>()
 
-const PERSONA_SUB_STATES: Record<number, { label: string; tone: string }> = {
+interface StatusDetail {
+  label: string
+  tone: string
+}
+
+const PERSONA_SUB_STATES: Record<number, StatusDetail> = {
   2: { label: '忙碌', tone: 'busy' },
   3: { label: '离开', tone: 'away' },
   4: { label: '打盹', tone: 'snooze' },
@@ -157,9 +164,11 @@ interface BadgeCard extends BadgeInfo {
 interface PersonaStatus {
   stateClass: 'in-game' | 'online' | 'offline'
   heading: string
-  detail?: string
-  detailHref?: string
-  detailTone?: string
+  detail?: StatusDetail
+  game?: {
+    name: string
+    href?: string
+  }
 }
 
 const displayName = computed(() => props.profile.personaName || props.identity.steamId64)
@@ -221,31 +230,27 @@ const badges = computed<BadgeCard[]>(() => {
 
 const personaStatus = computed<PersonaStatus>(() => {
   const { gameExtraInfo, gameId, personaState, lastLogoff } = props.profile
+  const sub = personaState !== null ? PERSONA_SUB_STATES[personaState] : undefined
   if (gameExtraInfo) {
     return {
       stateClass: 'in-game',
       heading: '当前游戏中',
-      detail: gameExtraInfo,
-      detailHref: gameId ? `https://store.steampowered.com/app/${gameId}` : undefined,
-      detailTone: 'game',
+      detail: sub,
+      game: {
+        name: gameExtraInfo,
+        href: gameId ? `https://store.steampowered.com/app/${gameId}` : undefined,
+      },
     }
   }
   if (personaState !== null && personaState > 0) {
-    const sub = PERSONA_SUB_STATES[personaState]
-    return {
-      stateClass: 'online',
-      heading: '当前在线',
-      detail: sub?.label,
-      detailTone: sub?.tone,
-    }
+    return { stateClass: 'online', heading: '当前在线', detail: sub }
   }
   if (personaState === 0) {
     const lastSeen = lastLogoff ? formatLastOnlineAgo(lastLogoff) : null
     return {
       stateClass: 'offline',
       heading: '当前离线',
-      detail: lastSeen ? `上次在线：${lastSeen}` : undefined,
-      detailTone: 'last-seen',
+      detail: lastSeen ? { label: `上次在线：${lastSeen}`, tone: 'last-seen' } : undefined,
     }
   }
   return { stateClass: 'offline', heading: '状态：—' }
@@ -399,6 +404,10 @@ const personaStatus = computed<PersonaStatus>(() => {
 
 .profile-status-detail {
   font-size: 12.5px;
+}
+
+.profile-status-detail + .profile-status-link {
+  margin-left: 1px;
 }
 
 $status-detail-colors: (
